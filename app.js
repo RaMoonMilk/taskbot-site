@@ -1,7 +1,17 @@
 const get = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const field = document.querySelector('textarea')
-field.value = "Установи отдельную копию TaskBot на моём Mac. Если песочница блокирует скачивание, проверку подписи или открытие локального порта, запроси доступ для конкретной команды и повтори её. Не пропускай проверку подписи iTerm2 Browser Plugin. Скачай https://github.com/RaMoonMilk/TaskBot/archive/92ed89b4b167b3c2997a2481278bb24c4b638e90.zip и распакуй в новую временную папку. Прочитай INSTALL.md в корне распакованного проекта, проверь установщик и следуй инструкции.\nПредложи iTerm2 или браузер. Для iTerm2 используй --new-copy --iterm, для браузера — --new-copy. Обновления и общую настройку размера окна (--keep-window-size) согласуй со мной. Сохрани текущие установки и сессии, не импортируй данные и не подключай бота. Проверь запуск, покажи адрес новой панели и способ отката."
+const revision = '166ebf881f7e040a561bf5977d8690bb81dfcb6a'
+function prepareRequest() {
+  const tabs = get('vertical-tabs').checked
+    ? 'При установке в iTerm2 добавь --vertical-tabs. Разрешаю расположить вкладки слева и сохранять размер окна для всех окон iTerm2.'
+    : 'Общие настройки окон оставь как есть, не спрашивай про размер или вкладки.'
+  field.value = `Установи отдельную копию TaskBot на моём Mac. Скачай https://github.com/RaMoonMilk/TaskBot/archive/${revision}.zip без авторизации в новую временную папку. Если песочница мешает скачать архив, проверить подпись или открыть порт, запроси разрешение на конкретную команду и повтори её.
+Если GitHub недоступен, попробуй https://codeload.github.com/RaMoonMilk/TaskBot/zip/${revision}. Проверь целостность ZIP и точное совпадение коммита в комментарии архива. Если сеть недоступна, можно использовать git archive из уже известной локальной копии RaMoonMilk/TaskBot только для этого точного коммита. Не бери рабочие файлы и не меняй аккаунты. Если источника нет, сообщи причину и дай прямую ссылку на ZIP без технического опроса.
+Распакуй архив, прочитай INSTALL.md, проверь установщик и выполни /bin/zsh install --check в исходном терминале. Следуй инструкции. Без вопроса о режиме выбери в iTerm2 --new-copy --iterm, в Orca и остальных средах — --new-copy с панелью в браузере. Явный выбор в моём сообщении важнее среды. ${tabs}
+Сохрани текущие установки и сессии, не импортируй данные, не подключай бота. Не обновляй совместимый iTerm2. Если обновление необходимо, сначала получи согласие. Не пропускай проверку подписи Browser Plugin для iTerm2. Проверь запуск, покажи адрес панели и откат.`
+}
+prepareRequest()
 const copyButtons = [get('agent'), get('copy')]
 let resetTimer
 function resetCopy(){
@@ -11,6 +21,7 @@ function resetCopy(){
   get('message').textContent = ''
 }
 async function copyPrompt(){
+  prepareRequest()
   resetCopy()
   if (!dialog.open) dialog.showModal()
   try {
@@ -41,6 +52,11 @@ get('copy-launch').onclick = async () => {
   }
 }
 get('agent').onclick = get('copy').onclick = copyPrompt
+get('vertical-tabs').onchange = () => {
+  resetCopy()
+  prepareRequest()
+  get('message').textContent = 'Выбор изменён. Нажми «Скопировать запрос» ниже.'
+}
 get('close').onclick = () => dialog.close()
 get('help').onclick = () => { get('message').textContent=''; dialog.showModal() }
 get('zip').onclick = () => {
