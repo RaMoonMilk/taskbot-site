@@ -2,18 +2,18 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TaskBot для Mac — задачи и сессии Codex</title>
 <meta name="description" content="Попробуй TaskBot в браузере. Создай задачу, запусти демосессию с Auto и посмотри, как работает Codex в iTerm2.">
-<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=3c98d67354">
+<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=features1">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
 <symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 </defs></svg>
-<header><b><i><svg><use href="#check"/></svg></i>TaskBot</b><nav><a href="#demo">Демо</a><a href="#inside">Скриншоты</a><a href="#auto">Auto</a><a href="#examples">Примеры</a><button id="help">Как установить <span>↗</span></button></nav></header>
+<header><b><i><svg><use href="#check"/></svg></i>TaskBot</b><nav><a href="#demo">Демо</a><a href="#inside">Сессии</a><a href="#auto">Auto</a><a href="#pings">Пинги</a><a href="#examples">Примеры</a><button id="help">Как установить <span>↗</span></button></nav></header>
 <main id="top">
 <section>
 <div class="badge"><span></span>Для macOS</div>
 <h1>TaskBot</h1>
-<p>Запускай агентов Codex в&nbsp;<strong>Orca</strong> или <strong>iTerm2</strong>. Ставь задачи в&nbsp;панели или через Telegram и&nbsp;следи за&nbsp;результатами на&nbsp;Mac.</p>
+<p>Управляй сессиями Codex в&nbsp;<strong>Orca</strong> или <strong>iTerm2</strong>. Автоматизируй рутину и&nbsp;получай пинги, когда пора вернуться к&nbsp;задаче.</p>
 <div class="actions">
 <button id="agent" class="primary"><svg><use href="#term"/></svg>Установить через Codex</button>
 <button id="zip"><svg><use href="#download"/></svg>Скачать ZIP</button>
@@ -48,9 +48,9 @@
 </div>
 <div class="tour gallery" id="inside">
   <div class="wrap">
-    <div class="overline">Снимки приложения</div>
-    <h2>Как выглядит TaskBot на Mac</h2>
-    <p class="intro">Выбери проект в верхней панели. Для каждого проекта TaskBot хранит задачи и историю чата. Карточка помогает вернуться к сессии, когда захочешь продолжить работу.</p>
+    <div class="overline">Сессии Codex</div>
+    <h2>Вернись к задаче с того же места</h2>
+    <p class="intro">Выбери проект, опиши задачу и нажми «Агент». Codex получит описание задачи. Пока он работает, можешь переключиться на другую карточку. Чтобы продолжить, снова нажми «Агент» на первой карточке. TaskBot откроет текущую сессию или восстановит сохранённый чат.</p>
     <div class="switches" role="group" aria-label="Снимки TaskBot">
       <button aria-pressed="true" data-shot="board">Панель задач</button>
       <button aria-pressed="false" data-shot="new">Новая задача</button>
@@ -64,12 +64,40 @@
 </div>
 <div class="tour run" id="auto">
   <div class="wrap">
-    <div class="overline">Сессия в iTerm2</div>
+    <div class="overline">Автоматизация рутины</div>
     <h2>Что меняет Auto</h2>
-    <p class="intro">Когда ты нажимаешь «Агент» с включённым Auto, Codex начинает с анализа описания, ссылок и вложений. Для ошибки он проверяет, как её воспроизвести, и ищет причину. Дальше действует по правилам проекта. В режиме «Сначала согласовать план» он ждёт твоего ответа перед правкой.</p>
+    <p class="intro">У каждой задачи свой переключатель. TaskBot учитывает его при запуске или восстановлении сессии Codex.</p>
+    <div class="modes">
+      <div>
+        <h3>Auto выключен</h3>
+        <p>TaskBot помогает управлять задачами и сессиями Codex.</p>
+        <ul>
+          <li>Создаёшь задачи в выбранном проекте.</li>
+          <li>Запускаешь агентов с контекстом задачи.</li>
+          <li>Переключаешься между сессиями.</li>
+          <li>Возвращаешься к истории работы.</li>
+          <li>Используешь инструкции и скиллы проекта.</li>
+        </ul>
+        <p>TaskBot не добавляет пять скиллов Auto. Если у проекта есть свои правила автоматизации, они продолжают действовать.</p>
+      </div>
+      <div>
+        <h3>Auto включён</h3>
+        <p>Всё то же самое, плюс пять скиллов для работы над задачей.</p>
+        <ul>
+          <li><code>root-first</code> — поиск первопричины.</li>
+          <li><code>full-loop</code> — от разбора задачи до проверки.</li>
+          <li><code>finish-task</code> — доведение до результата.</li>
+          <li><code>review</code> — проверка решения и рисков.</li>
+          <li><code>taskbot-ping</code> — уведомления по запросу.</li>
+        </ul>
+        <p>Скиллы проекта имеют приоритет. Чтобы настроить их под свою работу, открой «Auto» → «Адаптировать скиллы под проект».</p>
+      </div>
+    </div>
+    <p class="shared"><strong>В обоих режимах</strong> действуют настройки моделей и выбранный режим работы. Можно попросить агента создать артефакт. Для мержа и релиза нужно отдельное подтверждение.</p>
     <div class="case">
       <div>
-        <h3>Поиск по каталогу</h3>
+        <h3>Как Auto помогает исправить поиск</h3>
+        <p>В этом примере Codex сначала воспроизвёл ошибку, а после правки повторил те же тесты. Если выберешь «Сначала согласовать план», агент дождётся твоего ответа перед правкой.</p>
         <blockquote>«Исправь поиск по названию в каталоге. Игнорируй регистр и пробелы по краям запроса».</blockquote>
         <dl>
           <dt>До правки</dt><dd>Два из трёх тестов упали. Поиск сравнивал строки как есть.</dd>
@@ -82,17 +110,16 @@
         <figcaption>Краткая сводка реального запуска Codex с инструкциями Auto. В отдельном окне iTerm2 показаны сокращённый запрос, ответ и повторный запуск тестов.</figcaption>
       </figure>
     </div>
-    <details class="rules">
-      <summary>Какие инструкции получает агент</summary>
-      <dl>
-        <dt>root-first</dt><dd>Изучить правила проекта и воспроизвести ошибку.</dd>
-        <dt>full-loop</dt><dd>Внести согласованную правку и повторить исходный сценарий.</dd>
-        <dt>review</dt><dd>Проверить изменения и возможные регрессии.</dd>
-        <dt>finish-task</dt><dd>Показать результат и указать, что осталось проверить.</dd>
-        <dt>taskbot-ping</dt><dd>По твоей просьбе поставить ожидание события, например успешной проверки PR.</dd>
-      </dl>
-      <p>Без Auto агент получает обычную задачу и инструкции проекта. Auto не разрешает публикацию или деплой.</p>
-    </details>
+  </div>
+</div>
+<div class="tour" id="pings">
+  <div class="wrap">
+    <div class="overline">Пинги</div>
+    <h2>Узнай, когда пройдут проверки</h2>
+    <p class="intro">Удобнее всего попросить прямо в чате Codex, где вы уже обсуждаете PR. Пока TaskBot следит за событием, можешь заняться другой задачей.</p>
+    <blockquote>«Пингани меня, когда у этого PR пройдут все проверки CI».</blockquote>
+    <p class="intro">Так же можно узнать о новом замечании на ревью, одобрении или мерже. Чтобы создать пинг через TaskBot AI, укажи ссылку на PR или номер задачи со связанными PR. Например, «Сообщи, когда смержат все PR задачи №12».</p>
+    <p class="shared">Проверь, что запрос появился в разделе «Активные пинги». Для уведомлений фоновый бот должен работать и иметь доступ к PR на GitHub.</p>
   </div>
 </div>
 <div class="tour prompts" id="examples">
