@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TaskBot — установка для Mac</title>
-<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css">
+<title>TaskBot для Mac — задачи и сессии Codex</title>
+<meta name="description" content="Попробуй TaskBot в браузере. Создай задачу, запусти демосессию с Auto и посмотри, как работает Codex в iTerm2.">
+<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=demo1">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
 <symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 </defs></svg>
-<header><b><i><svg><use href="#check"/></svg></i>TaskBot</b><button id="help">Как установить <span>↗</span></button></header>
-<main>
+<header><b><i><svg><use href="#check"/></svg></i>TaskBot</b><nav><a href="#demo">Демо</a><a href="#inside">Скриншоты</a><a href="#auto">Auto</a><a href="#examples">Примеры</a><button id="help">Как установить <span>↗</span></button></nav></header>
+<main id="top">
 <section>
 <div class="badge"><span></span>Для macOS</div>
 <h1>TaskBot</h1>
@@ -17,6 +18,7 @@
 <button id="agent" class="primary"><svg><use href="#term"/></svg>Установить через Codex</button>
 <button id="zip"><svg><use href="#download"/></svg>Скачать ZIP</button>
 </div>
+<a class="try" href="#demo">Попробовать без установки ↓</a>
 <small>Для установки нужен доступ к RaMoonMilk/TaskBot на GitHub.</small>
 </section>
 <div class="art" aria-hidden="true">
@@ -27,7 +29,86 @@
 <em>✦</em><em>✦</em><em>✦</em>
 </div>
 </main>
-<footer><span>TaskBot для Mac</span><span>Уведомления в Telegram можно подключить по желанию</span></footer>
+<div class="tour" id="demo">
+  <div class="wrap">
+    <div class="overline">Интерактивное демо</div>
+    <div class="split">
+      <h2>Поставь первую задачу</h2>
+      <a class="linkout" href="demo.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+    </div>
+    <p class="intro">Вымышленный магазин <strong>studio-web</strong> не находит «Лампу», если ввести название заглавными буквами. Попробуй поручить исправление агенту.</p>
+    <ol class="guide">
+      <li>Нажми «Отправить» или измени текст задачи.</li>
+      <li>Оставь Auto включённым и нажми «Агент».</li>
+      <li>Посмотри результат и нажми «Сделал».</li>
+    </ol>
+    <iframe title="Интерактивное демо TaskBot" sandbox="allow-scripts" loading="lazy" src="demo.html"></iframe>
+    <p class="note">Это симуляция. Текст остаётся в этой вкладке. Демо не запускает Codex, не меняет файлы и не отправляет уведомления.</p>
+  </div>
+</div>
+<div class="tour gallery" id="inside">
+  <div class="wrap">
+    <div class="overline">Снимки приложения</div>
+    <h2>Как выглядит TaskBot на Mac</h2>
+    <p class="intro">Выбери проект в верхней панели. Для каждого проекта TaskBot хранит задачи и историю чата. Карточка помогает вернуться к сессии, когда захочешь продолжить работу.</p>
+    <div class="switches" role="group" aria-label="Снимки TaskBot">
+      <button aria-pressed="true" data-shot="board">Панель задач</button>
+      <button aria-pressed="false" data-shot="new">Новая задача</button>
+      <button aria-pressed="false" data-shot="auto">Настройки Auto</button>
+    </div>
+    <figure>
+      <a class="zoom" href="shots/board.webp" target="_blank" rel="noopener"><img loading="lazy" src="shots/board.webp" alt="Панель TaskBot в теме Graphite с тремя задачами магазина studio-web"><span>Увеличить ↗</span></a>
+      <figcaption aria-live="polite">Кнопка «Агент» открывает сессию для конкретной задачи. У каждой карточки свой переключатель Auto.</figcaption>
+    </figure>
+  </div>
+</div>
+<div class="tour run" id="auto">
+  <div class="wrap">
+    <div class="overline">Сессия в iTerm2</div>
+    <h2>Что меняет Auto</h2>
+    <p class="intro">При запуске задачи TaskBot добавляет к запросу инструкции для Codex. Агент выбирает подходящие шаги, учитывает правила проекта и сохраняет твои настройки согласования.</p>
+    <div class="case">
+      <div>
+        <h3>Поиск по каталогу</h3>
+        <blockquote>«Исправь поиск по названию в каталоге. Игнорируй регистр и пробелы по краям запроса».</blockquote>
+        <dl>
+          <dt>До правки</dt><dd>Два из трёх тестов упали. Поиск сравнивал строки как есть.</dd>
+          <dt>Что сделал Codex</dt><dd>Убрал лишние пробелы, привёл текст к одному регистру и добавил поиск с начала слова.</dd>
+          <dt>После правки</dt><dd>Прошли все три теста — на регистр, пробелы и отсутствие совпадений.</dd>
+        </dl>
+      </div>
+      <figure>
+        <a class="zoom" href="shots/terminal.webp" target="_blank" rel="noopener"><img loading="lazy" src="shots/terminal.webp" alt="iTerm2 с ответом Codex и повторным запуском трёх тестов поиска"><span>Увеличить ↗</span></a>
+        <figcaption>Краткая сводка реального запуска Codex с инструкциями Auto. В отдельном окне iTerm2 показаны сокращённый запрос, ответ и повторный запуск тестов.</figcaption>
+      </figure>
+    </div>
+    <details class="rules">
+      <summary>Какие инструкции получает агент</summary>
+      <dl>
+        <dt>root-first</dt><dd>Изучить правила проекта и воспроизвести ошибку.</dd>
+        <dt>full-loop</dt><dd>Внести согласованную правку и повторить исходный сценарий.</dd>
+        <dt>review</dt><dd>Проверить изменения и возможные регрессии.</dd>
+        <dt>finish-task</dt><dd>Показать результат и указать, что осталось проверить.</dd>
+        <dt>taskbot-ping</dt><dd>По твоей просьбе поставить ожидание события, например успешной проверки PR.</dd>
+      </dl>
+      <p>Без Auto агент получает обычную задачу и инструкции проекта. Auto не разрешает публикацию или деплой.</p>
+    </details>
+  </div>
+</div>
+<div class="tour prompts" id="examples">
+  <div class="wrap">
+    <div class="overline">Примеры запросов</div>
+    <h2>Что написать в TaskBot AI</h2>
+    <p class="intro">Выбери папку проекта и напиши в строку над списком задач. Если важен внешний вид, перетащи скриншот прямо в строку.</p>
+    <div class="examples">
+      <article><h3>Поставить задачу</h3><p>Добавь задачу проверить сортировку по цене. Товары со скидкой должны идти по итоговой цене.</p><small>Открой карточку и нажми «Агент», чтобы передать задачу Codex.</small></article>
+      <article><h3>Дождаться проверок</h3><p>Сообщи, когда пройдут проверки PR [ссылка на PR].</p><small>Подставь ссылку на свой PR. Для проверки статуса нужен доступ к GitHub.</small></article>
+      <article><h3>Закрепить ссылку</h3><p>Закрепи ссылку Документация https://example.org</p><small>Ссылка появится в боковой панели. Убрать её можно командой «Открепи ссылку Документация».</small></article>
+    </div>
+    <div class="end"><div><h3>Готов попробовать на Mac?</h3><p>Выбери Orca или iTerm2. Telegram подключается по желанию.</p></div><button class="primary" id="install-more">Как установить ↗</button></div>
+  </div>
+</div>
+<footer><a href="#top">TaskBot для Mac ↑</a><span>Уведомления в Telegram можно подключить по желанию</span></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Закрыть">×</button>
 <h2 id="title">Установка на Mac</h2>
 <div id="message" role="status"></div>
@@ -40,5 +121,5 @@
 <p>Если <strong>Orca</strong> уже установлена, выбери её в верхней панели TaskBot. Чтобы настроить <strong>iTerm2</strong>, открой «Auto» → «Настройка с Codex» → «iTerm2».</p>
 <p>Если macOS блокирует запуск, открой <strong>Start.html</strong> в папке TaskBot и выбери установку через Codex.</p>
 </dialog>
-<script src="app.js"></script>
+<script src="app.js?v=demo1"></script>
 </html>
