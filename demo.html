@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Демо TaskBot</title>
   <link rel="stylesheet" href="demo.css">
-  <script src="demo.js" defer></script>
+  <script src="demo.js?v=2" defer></script>
 </head>
 <body>
   <header class="top">
@@ -17,14 +17,14 @@
 
   <main class="workspace">
     <section class="board" aria-label="Задачи">
-      <form id="demo-form" class="panel composer">
+      <div id="demo-form" class="panel composer">
         <label for="demo-prompt"><strong>TaskBot AI</strong><span class="muted">studio-web</span></label>
         <div class="entry">
           <textarea id="demo-prompt" aria-label="Запрос в TaskBot AI" rows="1" maxlength="140" autocomplete="off" required>Добавь задачу: исправить поиск по названию в каталоге</textarea>
-          <button id="demo-send" class="primary" type="submit">Отправить <span aria-hidden="true">↑</span></button>
+          <button id="demo-send" class="primary" type="button">Отправить <span aria-hidden="true">↑</span></button>
         </div>
         <p id="demo-feedback" class="feedback muted" role="status">Измени запрос или отправь готовый пример.</p>
-      </form>
+      </div>
       <div class="view" aria-label="Фильтр задач">
         <button type="button" data-filter="open" aria-pressed="true">Открытые <span id="demo-open-count">1</span></button>
         <button type="button" data-filter="closed" aria-pressed="false">Закрытые <span id="demo-closed-count">0</span></button>

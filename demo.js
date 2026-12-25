@@ -2,7 +2,7 @@
 
 const example = 'Добавь задачу: исправить поиск по названию в каталоге';
 const get = (id) => document.getElementById(id);
-const form = get('demo-form');
+const send = get('demo-send');
 const promptInput = get('demo-prompt');
 const taskList = get('demo-tasks');
 const feedback = get('demo-feedback');
@@ -120,8 +120,7 @@ function runAgent(task) {
   }, 500 + (steps.length - 1) * 550));
 }
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
+send.addEventListener('click', () => {
   const title = promptInput.value.trim().replace(/^добавь\s+задачу\s*[:—-]?\s*/i, '').trim();
   if (!title) {
     feedback.textContent = 'Укажи, какую задачу добавить.';
@@ -189,6 +188,6 @@ if (window.parent !== window) {
 promptInput.addEventListener('keydown', event => {
   if (event.key === 'Enter' && !event.isComposing && !event.shiftKey) {
     event.preventDefault();
-    form.requestSubmit();
+    send.click();
   }
 });
