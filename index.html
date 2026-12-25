@@ -2,7 +2,7 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TaskBot для Mac — задачи и сессии Codex</title>
 <meta name="description" content="Попробуй TaskBot в браузере. Создай задачу, запусти демосессию с Auto и посмотри, как работает Codex в iTerm2.">
-<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=demo1">
+<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=3c98d67354">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
 <symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
@@ -13,7 +13,7 @@
 <section>
 <div class="badge"><span></span>Для macOS</div>
 <h1>TaskBot</h1>
-<p>Запускай агентов Codex в&nbsp;<strong>Orca</strong> или <strong>iTerm2</strong>. Ставь задачи и&nbsp;следи за&nbsp;результатами в&nbsp;одном окне.</p>
+<p>Запускай агентов Codex в&nbsp;<strong>Orca</strong> или <strong>iTerm2</strong>. Ставь задачи в&nbsp;панели или через Telegram и&nbsp;следи за&nbsp;результатами на&nbsp;Mac.</p>
 <div class="actions">
 <button id="agent" class="primary"><svg><use href="#term"/></svg>Установить через Codex</button>
 <button id="zip"><svg><use href="#download"/></svg>Скачать ZIP</button>
@@ -34,15 +34,15 @@
     <div class="overline">Интерактивное демо</div>
     <div class="split">
       <h2>Поставь первую задачу</h2>
-      <a class="linkout" href="demo.html?v=2" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+      <a class="linkout" href="demo.html?v=3c98d67354" target="_blank" rel="noopener">Открыть отдельно ↗</a>
     </div>
-    <p class="intro">Вымышленный магазин <strong>studio-web</strong> не находит «Лампу», если ввести название заглавными буквами. Попробуй поручить исправление агенту.</p>
+    <p class="intro">Представь, что ты работаешь над магазином <strong>studio-web</strong>. Фильтр заказов почти готов, но на ревью нашли ошибку. Попробуй передать агенту контекст прямо из переписки.</p>
     <ol class="guide">
-      <li>Нажми «Отправить» или измени текст задачи.</li>
+      <li>Выбери Telegram или TaskBot AI и отправь пример.</li>
       <li>Оставь Auto включённым и нажми «Агент».</li>
       <li>Посмотри результат и нажми «Сделал».</li>
     </ol>
-    <iframe title="Интерактивное демо TaskBot" sandbox="allow-scripts" loading="lazy" src="demo.html?v=2"></iframe>
+    <iframe title="Интерактивное демо TaskBot" sandbox="allow-scripts" loading="lazy" src="demo.html?v=3c98d67354"></iframe>
     <p class="note">Это симуляция. Текст остаётся в этой вкладке. Демо не запускает Codex, не меняет файлы и не отправляет уведомления.</p>
   </div>
 </div>
@@ -57,7 +57,7 @@
       <button aria-pressed="false" data-shot="auto">Настройки Auto</button>
     </div>
     <figure>
-      <a class="zoom" href="shots/board.webp" target="_blank" rel="noopener"><img width="3456" height="1882" loading="lazy" src="shots/board.webp" alt="Панель TaskBot в теме Graphite с тремя задачами магазина studio-web"><span>Увеличить ↗</span></a>
+      <button type="button" class="zoom" aria-haspopup="dialog"><img width="3456" height="1882" loading="lazy" src="shots/board.webp" alt="Панель TaskBot в теме Graphite с тремя задачами магазина studio-web"><span>Увеличить ＋</span></button>
       <figcaption aria-live="polite">Кнопка «Агент» открывает сессию для конкретной задачи. У каждой карточки свой переключатель Auto.</figcaption>
     </figure>
   </div>
@@ -66,7 +66,7 @@
   <div class="wrap">
     <div class="overline">Сессия в iTerm2</div>
     <h2>Что меняет Auto</h2>
-    <p class="intro">При запуске задачи TaskBot добавляет к запросу инструкции для Codex. Агент выбирает подходящие шаги, учитывает правила проекта и сохраняет твои настройки согласования.</p>
+    <p class="intro">Когда ты нажимаешь «Агент» с включённым Auto, Codex начинает с анализа описания, ссылок и вложений. Для ошибки он проверяет, как её воспроизвести, и ищет причину. Дальше действует по правилам проекта. В режиме «Сначала согласовать план» он ждёт твоего ответа перед правкой.</p>
     <div class="case">
       <div>
         <h3>Поиск по каталогу</h3>
@@ -78,7 +78,7 @@
         </dl>
       </div>
       <figure>
-        <a class="zoom" href="shots/terminal.webp" target="_blank" rel="noopener"><img width="1548" height="1120" loading="lazy" src="shots/terminal.webp" alt="iTerm2 с ответом Codex и повторным запуском трёх тестов поиска"><span>Увеличить ↗</span></a>
+        <button type="button" class="zoom" aria-haspopup="dialog"><img width="1548" height="1120" loading="lazy" src="shots/terminal.webp" alt="iTerm2 с ответом Codex и повторным запуском трёх тестов поиска"><span>Увеличить ＋</span></button>
         <figcaption>Краткая сводка реального запуска Codex с инструкциями Auto. В отдельном окне iTerm2 показаны сокращённый запрос, ответ и повторный запуск тестов.</figcaption>
       </figure>
     </div>
@@ -98,28 +98,34 @@
 <div class="tour prompts" id="examples">
   <div class="wrap">
     <div class="overline">Примеры запросов</div>
-    <h2>Что написать в TaskBot AI</h2>
-    <p class="intro">Выбери папку проекта и напиши в строку над списком задач. Если важен внешний вид, перетащи скриншот прямо в строку.</p>
+    <h2>Как поставить задачу</h2>
+    <p class="intro">В панели выбери проект и напиши в TaskBot AI. К сообщению можно перетащить скриншот. В дороге отправь текст или перешли переписку подключённому боту в Telegram. TaskBot разберёт сообщение и создаст карточку или дополнит существующую.</p>
     <div class="examples">
       <article><h3>Поставить задачу</h3><p>Добавь задачу проверить сортировку по цене. Товары со скидкой должны идти по итоговой цене.</p><small>Открой карточку и нажми «Агент», чтобы передать задачу Codex.</small></article>
-      <article><h3>Дождаться проверок</h3><p>Сообщи, когда пройдут проверки PR [ссылка на PR].</p><small>Подставь ссылку на свой PR. Для проверки статуса нужен доступ к GitHub.</small></article>
+      <article><h3>Переслать из Telegram</h3><p>В PR #24 уже есть галерея. После свайпа фото меняется, а счётчик остаётся «1 из 4». Проверь ещё переход по миниатюре.</p><small>Если используешь темы, создай тему командой /project studio-web и отправь сообщение туда. Команда /tasks покажет список.</small></article>
       <article><h3>Закрепить ссылку</h3><p>Закрепи ссылку Документация https://example.org</p><small>Ссылка появится в боковой панели. Убрать её можно командой «Открепи ссылку Документация».</small></article>
     </div>
     <div class="end"><div><h3>Готов попробовать на Mac?</h3><p>Выбери Orca или iTerm2. Telegram подключается по желанию.</p></div><button class="primary" id="install-more">Как установить ↗</button></div>
   </div>
 </div>
-<footer><a href="#top">TaskBot для Mac ↑</a><span>Уведомления в Telegram можно подключить по желанию</span></footer>
+<footer><a href="#top">TaskBot для Mac ↑</a><span>Telegram · задачи и уведомления по желанию</span></footer>
 <dialog aria-labelledby="title"><button id="close" aria-label="Закрыть">×</button>
 <h2 id="title">Установка на Mac</h2>
 <div id="message" role="status"></div>
-<p>Вставь скопированный запрос в локальный чат Codex через <kbd>⌘ V</kbd> и отправь. Агент проверит, что установлено на Mac, и предложит выбрать Orca или iTerm2.</p>
-<textarea readonly aria-label="Запрос для Codex"></textarea>
+<p>Вставь скопированный запрос в локальный чат Codex через <kbd>⌘ V</kbd> и отправь. Codex проверит версии iTerm2 и Browser Plugin и создаст отдельную копию на свободном порте. Задачи из прежней установки останутся на месте.</p>
+<p>Если окно сужается после закрытия вкладки агента, выбери сохранение размера. Это настройка всех окон iTerm2. Откат доступен в меню «Тема → Вкладки iTerm2 → Вернуть свои настройки».</p>
+<details id="prompt-details"><summary>Показать запрос</summary>
+<textarea readonly aria-label="Запрос для Codex"></textarea></details>
 <button class="primary" id="copy">Скопировать запрос</button>
 <hr><h3>Установить вручную</h3>
 <p>Для скачивания войди в GitHub под аккаунтом с доступом к RaMoonMilk/TaskBot. Без доступа GitHub покажет ошибку 404.</p>
-<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/refs/heads/main.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Панель откроется в браузере.</p>
+<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/3c98d67354a80734cbe51c8397bfd31656a786be.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Выбери 1 для iTerm2 или 2 для браузера. Для iTerm2 можно отдельно включить сохранение размера окна.</p>
 <p>Если <strong>Orca</strong> уже установлена, выбери её в верхней панели TaskBot. Чтобы настроить <strong>iTerm2</strong>, открой «Auto» → «Настройка с Codex» → «iTerm2».</p>
 <p>Если macOS блокирует запуск, открой <strong>Start.html</strong> в папке TaskBot и выбери установку через Codex.</p>
 </dialog>
-<script src="app.js?v=demo1"></script>
+<dialog id="viewer" aria-label="Увеличенный снимок">
+  <button type="button" aria-label="Закрыть снимок" autofocus>×</button>
+  <img alt="">
+</dialog>
+<script src="app.js?v=3c98d67354"></script>
 </html>

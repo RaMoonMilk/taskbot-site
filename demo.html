@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>Демо TaskBot</title>
-  <link rel="stylesheet" href="demo.css">
-  <script src="demo.js?v=2" defer></script>
+  <link rel="stylesheet" href="demo.css?v=3c98d67354">
+  <script src="demo.js?v=3c98d67354" defer></script>
 </head>
 <body>
   <header class="top">
@@ -18,9 +18,14 @@
   <main class="workspace">
     <section class="board" aria-label="Задачи">
       <div id="demo-form" class="panel composer">
-        <label for="demo-prompt"><strong>TaskBot AI</strong><span class="muted">studio-web</span></label>
+        <div class="channels" role="group" aria-label="Где поставить задачу">
+          <button data-channel="Telegram" aria-pressed="true">Telegram</button>
+          <button data-channel="TaskBot AI" aria-pressed="false">TaskBot AI</button>
+          <span class="muted">studio-web</span>
+        </div>
+        <p class="muted channel-info" id="channel-info"></p>
         <div class="entry">
-          <textarea id="demo-prompt" aria-label="Запрос в TaskBot AI" rows="1" maxlength="140" autocomplete="off" required>Добавь задачу: исправить поиск по названию в каталоге</textarea>
+          <textarea id="demo-prompt" aria-label="Текст задачи" rows="4" maxlength="3000" autocomplete="off" required></textarea>
           <button id="demo-send" class="primary" type="button">Отправить <span aria-hidden="true">↑</span></button>
         </div>
         <p id="demo-feedback" class="feedback muted" role="status">Измени запрос или отправь готовый пример.</p>
@@ -28,7 +33,7 @@
       <div class="view" aria-label="Фильтр задач">
         <button type="button" data-filter="open" aria-pressed="true">Открытые <span id="demo-open-count">1</span></button>
         <button type="button" data-filter="closed" aria-pressed="false">Закрытые <span id="demo-closed-count">0</span></button>
-        <button type="button" data-filter="all" aria-pressed="false">Все</button>
+        <button type="button" data-filter="all" aria-pressed="false">Все <span id="demo-total"></span></button>
       </div>
       <div id="demo-tasks" class="tasks"></div>
       <template id="demo-task-template">
@@ -36,7 +41,7 @@
           <div class="task-description">
             <span class="task-number muted"></span>
             <h2 class="task-title"></h2>
-            <p class="task-note muted"></p>
+            <p class="task-body"></p><div class="refs"></div><p class="task-note muted"></p>
           </div>
           <div class="task-actions">
             <button class="done-button" type="button" data-action="done">Сделал</button>
@@ -58,10 +63,10 @@
         <p class="muted subline">Ожидает CI · studio-web</p>
       </section>
       <section class="panel sidebar-panel">
-        <h2>Открытые PR <span>1</span></h2>
+        <h2>Открытые PR <span>2</span></h2>
         <p class="pr-label">studio-web #24</p>
-        <p class="muted subline">Обновить карточку товара</p>
-      </section>
+        <p class="muted subline">Синхронизировать галерею и счётчик фото</p>
+        <p class="pr-label">studio-web #27</p><p class="muted subline">Фильтр заказов по дате доставки · Есть замечания</p></section>
     </aside>
 
     <section class="panel session" id="demo-session" aria-labelledby="demo-session-title" hidden>

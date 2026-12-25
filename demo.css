@@ -120,3 +120,27 @@ footer {padding:12px 20px;color:var(--muted);font-size:13px}
 textarea{resize:none;line-height:1.5}
 @media (max-width:850px){.entry textarea{height:5.8em}.entry button{align-self:end}}
 @media (max-width:390px){.entry textarea{height:6em}}
+.channels {display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.channels button {background:none;border-color:transparent;font-weight:600;color:var(--muted);padding:5px 10px}
+.channels [aria-pressed=true] {background:#25324d;border-color:#44587f;color:#a7c6ff}
+.channels span {margin-left:auto;font-size:13px}
+.channel-info {margin:9px 0 0;font-size:13px}
+.entry {align-items:flex-end}
+.entry textarea {height:7.6em;resize:vertical;min-height:5em}
+.entry button {padding:9px 12px}
+.task {align-items:flex-start;padding:14px}
+.task-body {color:#c0c4cb;margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.refs {display:flex;gap:6px;flex-wrap:wrap}
+.refs:not(:empty) {border-top:1px solid #32353a;padding:9px 0 4px}
+.refs span {padding:2px 9px;border-radius:20px;font:12px/1.5 ui-monospace,monospace;color:#acccff;background:#28334a;overflow-wrap:anywhere}
+.refs span + span {background:none;border:1px solid var(--border);color:var(--text)}
+.task-note {font-size:12px}
+.task-actions {align-items:start;gap:7px}
+.agent-button {padding:9px 12px}
+.agent-button span {display:block;margin-bottom:4px}
+.running .agent-button {border-color:#3e895d;background:#203c2e;color:var(--success)}
+.running .agent-button span {color:inherit}
+.session {overflow-wrap:anywhere;scroll-margin:20px}
+.subline + .pr-label {border-top:1px solid var(--border);padding-top:10px;margin-top:10px}
+@media(max-width:850px){.entry textarea{height:10em}.task{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.task-actions{grid-template-columns:repeat(3,auto);justify-content:start;align-items:center}.task-actions>button{grid-area:auto}.agent-button span{display:inline}}
+@media(max-width:440px){.channels span{display:none}.entry textarea{height:12em}.view{gap:6px;font-size:13px}.task-actions{gap:4px}.task-actions>button{padding:6px;font-size:12px}.task{padding:10px}.view span{margin-left:0}}

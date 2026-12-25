@@ -38,7 +38,7 @@ dialog .primary{height:46px}hr{border:0;border-top:1px solid #dce2ef;margin:24px
 @media(max-width:500px){.actions>*{width:100%;height:52px}.actions{gap:9px}#help{font-size:14px}dialog{padding:28px 20px}}
 h1{letter-spacing:-.057em}
 @media(min-width:801px){main{padding:24px 0 38px}.art{max-width:calc(100svh - 250px);min-width:360px}}
-.manual :is(#message,#message+p,textarea,#copy,hr,h3){display:none}
+.manual :is(#message,#message+p,textarea,#prompt-details,#copy,hr,h3){display:none}
 
 /* Product walkthrough */
 body{background:radial-gradient(ellipse 52vw 620px at 77% 410px,#c1dcff,transparent 96%),#f6faff}
@@ -94,3 +94,22 @@ summary{cursor:pointer;font-size:19px;font-weight:600;color:#1453c9}
 section p{text-wrap:balance}
 .tour .zoom{background:transparent}
 #demo iframe {min-width:0}
+
+html:has(#viewer[open]){overflow:hidden}
+#viewer{position:fixed;padding:0;max-width:96vw;max-height:94dvh;background:#151618;border-radius:14px;cursor:zoom-out;overscroll-behavior:contain}
+#viewer::backdrop{background:#0a1428aa;backdrop-filter:blur(4px)}
+#viewer img{display:block;width:100%}
+#viewer button{position:sticky;float:right;top:10px;margin:10px 10px -50px 0;width:40px;height:40px;border-radius:50%;background:#14213de6;color:white;border:1px solid #ffffff60;font-size:26px;line-height:1}
+#viewer button:hover{background:var(--blue)}
+@media(prefers-reduced-motion:no-preference){#viewer[open]{animation:zoom-in .16s ease-out}@keyframes zoom-in{from{opacity:.6;transform:scale(.92)}}}
+
+#prompt-details{margin:16px 0;font-size:15px}
+#prompt-details summary{cursor:pointer;color:#1754da;font-weight:600}
+#prompt-details[open] textarea{height:180px}
+#agent,#copy{position:relative}
+.copied::after{content:"✓  Скопировано";position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:#087855;color:#fff;font-weight:650}
+dialog:has(#copy.copied) #message{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .copied::after{animation:confirm-copy .3s ease-out}
+  @keyframes confirm-copy{from{opacity:0;transform:scale(.94)}65%{transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+}
