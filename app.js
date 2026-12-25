@@ -1,7 +1,7 @@
 const get = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const field = document.querySelector('textarea')
-const revision = 'dc23cc94ecc19ef372f1e8c55ec89f7e6f527a44'
+const revision = '2de0b0314f07f865f723d9df1a48855aabf7b489'
 function prepareRequest() {
   const tabs = get('vertical-tabs').checked
     ? 'При установке в iTerm2 добавь --vertical-tabs. Разрешаю расположить вкладки слева и сохранять размер окна для всех окон iTerm2.'
