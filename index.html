@@ -2,7 +2,7 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TaskBot для Mac — задачи и сессии Codex</title>
 <meta name="description" content="Попробуй TaskBot в браузере. Создай задачу, запусти демосессию с Auto и посмотри, как работает Codex в iTerm2.">
-<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=features1">
+<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css?v=92ed89b">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
 <symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
@@ -139,14 +139,22 @@
 <dialog aria-labelledby="title"><button id="close" aria-label="Закрыть">×</button>
 <h2 id="title">Установка на Mac</h2>
 <div id="message" role="status"></div>
-<p>Вставь скопированный запрос в локальный чат Codex через <kbd>⌘ V</kbd> и отправь. Codex проверит версии iTerm2 и Browser Plugin и создаст отдельную копию на свободном порте. Задачи из прежней установки останутся на месте.</p>
-<p>Если окно сужается после закрытия вкладки агента, выбери сохранение размера. Это настройка всех окон iTerm2. Откат доступен в меню «Тема → Вкладки iTerm2 → Вернуть свои настройки».</p>
-<p>Codex пройдёт <a href="https://github.com/RaMoonMilk/TaskBot/blob/3c98d67354a80734cbe51c8397bfd31656a786be/INSTALL.md" target="_blank" rel="noopener noreferrer">инструкцию по установке</a> из архива. Её можно прочитать заранее.</p>
+<div class="codex-steps">
+<p><strong>1. Запусти Codex в терминале</strong></p>
+<p>Если Codex CLI уже установлен, открой новую вкладку iTerm2 или Терминала. Вставь команду и нажми Enter.</p>
+<code id="launch">codex --sandbox workspace-write --ask-for-approval on-request</code>
+<button type="button" id="copy-launch">Скопировать команду</button>
+<p>Так Codex сможет запросить доступ к сети и локальному порту. Перед подтверждением проверь, что он собирается выполнить.</p>
+<p><strong>2. Отправь запрос в чат Codex</strong></p>
+<p>Когда откроется чат, нажми «Скопировать запрос» ниже, вставь его через <kbd>⌘ V</kbd> и отправь. Выбери iTerm2 для панели во вкладке или браузер для отдельного окна. Новая копия получит свободный порт. Прежние задачи останутся на месте.</p>
+</div>
 <details id="prompt-details"><summary>Показать запрос</summary>
 <textarea readonly aria-label="Запрос для Codex"></textarea></details>
 <button class="primary" id="copy">Скопировать запрос</button>
+<p>Если окно сужается после закрытия вкладки агента, выбери сохранение размера. Это настройка всех окон iTerm2. Откат доступен в меню «Тема → Вкладки iTerm2 → Вернуть свои настройки».</p>
+<p>Codex пройдёт <a href="https://github.com/RaMoonMilk/TaskBot/blob/92ed89b4b167b3c2997a2481278bb24c4b638e90/INSTALL.md" target="_blank" rel="noopener noreferrer">инструкцию по установке</a> из архива. Её можно прочитать заранее.</p>
 <hr><h3>Установить вручную</h3>
-<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/3c98d67354a80734cbe51c8397bfd31656a786be.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Выбери 1 для iTerm2 или 2 для браузера. Для iTerm2 можно отдельно включить сохранение размера окна.</p>
+<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/92ed89b4b167b3c2997a2481278bb24c4b638e90.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Выбери 1 для iTerm2 или 2 для браузера. Для iTerm2 можно отдельно включить сохранение размера окна.</p>
 <p>Если <strong>Orca</strong> уже установлена, выбери её в верхней панели TaskBot. Чтобы настроить <strong>iTerm2</strong>, открой «Auto» → «Настройка с Codex» → «iTerm2».</p>
 <p>Если macOS блокирует запуск, открой <strong>Start.html</strong> в папке TaskBot и выбери установку через Codex.</p>
 </dialog>
@@ -154,5 +162,5 @@
   <button type="button" aria-label="Закрыть снимок" autofocus>×</button>
   <img alt="">
 </dialog>
-<script src="app.js?v=3c98d67354-2"></script>
+<script src="app.js?v=92ed89b"></script>
 </html>

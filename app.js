@@ -1,11 +1,12 @@
 const get = id => document.getElementById(id)
 const dialog = document.querySelector('dialog')
 const field = document.querySelector('textarea')
-field.value = "Установи отдельную копию TaskBot на моём Mac. Скачай https://github.com/RaMoonMilk/TaskBot/archive/3c98d67354a80734cbe51c8397bfd31656a786be.zip и распакуй в новую временную папку. Прочитай INSTALL.md в корне распакованного проекта, проверь установщик и следуй инструкции.\nПредложи iTerm2 или браузер. Для iTerm2 используй --new-copy --iterm, для браузера — --new-copy. Обновления и общую настройку размера окна (--keep-window-size) согласуй со мной. Сохрани текущие установки и сессии, не импортируй данные и не подключай бота. Проверь запуск, покажи адрес новой панели и способ отката."
+field.value = "Установи отдельную копию TaskBot на моём Mac. Если песочница блокирует скачивание, проверку подписи или открытие локального порта, запроси доступ для конкретной команды и повтори её. Не пропускай проверку подписи iTerm2 Browser Plugin. Скачай https://github.com/RaMoonMilk/TaskBot/archive/92ed89b4b167b3c2997a2481278bb24c4b638e90.zip и распакуй в новую временную папку. Прочитай INSTALL.md в корне распакованного проекта, проверь установщик и следуй инструкции.\nПредложи iTerm2 или браузер. Для iTerm2 используй --new-copy --iterm, для браузера — --new-copy. Обновления и общую настройку размера окна (--keep-window-size) согласуй со мной. Сохрани текущие установки и сессии, не импортируй данные и не подключай бота. Проверь запуск, покажи адрес новой панели и способ отката."
 const copyButtons = [get('agent'), get('copy')]
 let resetTimer
 function resetCopy(){
   clearTimeout(resetTimer)
+  get('copy-launch').classList.remove('copied')
   for (const button of copyButtons) button.classList.remove('copied')
   get('message').textContent = ''
 }
@@ -24,6 +25,19 @@ async function copyPrompt(){
     field.focus()
     field.select()
     get('message').textContent='Нажми ⌘ C, чтобы скопировать выделенный запрос.'
+  }
+}
+get('copy-launch').onclick = async () => {
+  resetCopy()
+  const command = get('launch')
+  try {
+    await navigator.clipboard.writeText(command.textContent)
+    get('message').textContent = 'Команда скопирована'
+    get('copy-launch').classList.add('copied')
+    resetTimer = setTimeout(resetCopy, 2000)
+  } catch {
+    window.getSelection().selectAllChildren(command)
+    get('message').textContent = 'Нажми ⌘ C, чтобы скопировать команду.'
   }
 }
 get('agent').onclick = get('copy').onclick = copyPrompt
