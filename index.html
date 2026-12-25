@@ -140,26 +140,31 @@
 <h2 id="title">Установка на Mac</h2>
 <div id="message" role="status"></div>
 <div class="codex-steps">
-<p><strong>1. Запусти Codex в терминале</strong></p>
-<p>Если Codex CLI уже установлен, открой новую вкладку iTerm2 или Терминала. Вставь команду и нажми Enter.</p>
+<p><strong>1. Открой Codex на своём Mac</strong></p>
+<p>Если локальный чат Codex уже открыт, переходи к шагу 2. Для новой сессии скопируй команду, вставь в iTerm2, Orca или Терминал и нажми Enter.</p>
 <code id="launch">codex --sandbox workspace-write --ask-for-approval on-request</code>
 <button type="button" id="copy-launch">Скопировать команду</button>
-<p>Так Codex сможет запросить доступ к сети и локальному порту. Перед подтверждением проверь, что он собирается выполнить.</p>
+<p>Если команды codex нет, установи <a href="https://developers.openai.com/codex/cli/" target="_blank" rel="noopener noreferrer">Codex CLI</a> или воспользуйся ZIP ниже.</p>
 <p><strong>2. Отправь запрос в чат Codex</strong></p>
-<p>Когда откроется чат, нажми «Скопировать запрос» ниже, вставь его через <kbd>⌘ V</kbd> и отправь. Если запускаешь Codex в iTerm2, панель откроется во вкладке. В Orca и других терминалах она откроется в браузере. Новая копия получит свободный порт. Прежние задачи останутся на месте.</p>
+<p>Нажми «Скопировать запрос» и вставь его в чат через <kbd>⌘ V</kbd>. Если хочешь сразу подключить проект, допиши в чате путь к его папке. Отправь запрос.</p>
 <label class="tabs-choice"><input type="checkbox" id="vertical-tabs">В iTerm2 расположить вкладки слева и сохранять размер окна</label>
 <p>Это изменит все окна iTerm2. Если оставить флажок пустым, настройки окон сохранятся.</p>
 </div>
 <details id="prompt-details"><summary>Показать запрос</summary>
 <textarea readonly aria-label="Запрос для Codex"></textarea></details>
 <button class="primary" id="copy">Скопировать запрос</button>
+<div class="codex-steps">
+<p><strong>3. Сохрани ссылку на TaskBot</strong></p>
+<p>Codex скачает TaskBot, подготовит отдельную копию на свободном порте и проверит её. Если потребуется вход или разрешение macOS, следуй подсказкам в чате.</p>
+<p>Панель откроется сама — во вкладке iTerm2 или в браузере, если запускаешь из Orca или другого терминала. Сохрани ссылку из ответа Codex. Она работает на этом Mac. Папку проекта можно выбрать позже у Тика.</p>
+</div>
 <details class="iterm-note"><summary>Вкладки, обновление и откат iTerm2</summary>
 <p>Для встроенной панели нужны iTerm2 версии 3.6 или новее и Browser Plugin от 1.0. Если версия подходит, обновлять её не нужно. Для старой версии используй iTerm2 → Check for Updates или <a href="https://iterm2.com/downloads.html" target="_blank" rel="noopener noreferrer">официальный сайт</a>.</p>
 <p>Вкладки слева удобно переключать между агентами. Сохранение размера помогает окну не сужаться после закрытия вкладки. Чтобы переместить вкладки вручную, открой iTerm2 → Settings → Appearance → General → Tab Bar Location → Left.</p>
 <p>Откат в TaskBot — «Тема → Вкладки iTerm2 → Вернуть свои настройки». Он не отменяет обновление приложения.</p></details>
-<p>Codex пройдёт <a href="https://github.com/RaMoonMilk/TaskBot/blob/166ebf881f7e040a561bf5977d8690bb81dfcb6a/INSTALL.md" target="_blank" rel="noopener noreferrer">инструкцию по установке</a> из архива. Её можно прочитать заранее.</p>
+<p>Codex пройдёт <a href="https://github.com/RaMoonMilk/TaskBot/blob/dc23cc94ecc19ef372f1e8c55ec89f7e6f527a44/INSTALL.md" target="_blank" rel="noopener noreferrer">инструкцию по установке</a> из архива. Её можно прочитать заранее.</p>
 <hr><h3>Установить вручную</h3>
-<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/166ebf881f7e040a561bf5977d8690bb81dfcb6a.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Выбери 1 для iTerm2 или 2 для браузера. В следующем вопросе iTerm2 выбери 2 для вкладок слева с сохранением размера, 1 только для размера или Enter для сохранения текущих настроек.</p>
+<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/dc23cc94ecc19ef372f1e8c55ec89f7e6f527a44.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Выбери 1 для iTerm2 или 2 для браузера. В следующем вопросе iTerm2 выбери 2 для вкладок слева с сохранением размера, 1 только для размера или Enter для сохранения текущих настроек.</p>
 <p>Если <strong>Orca</strong> уже установлена, выбери её в верхней панели TaskBot. Чтобы настроить <strong>iTerm2</strong>, открой «Auto» → «Настройка с Codex» → «iTerm2».</p>
 <p>Если macOS блокирует запуск, открой <strong>Start.html</strong> в папке TaskBot и выбери установку через Codex.</p>
 </dialog>
@@ -167,5 +172,5 @@
   <button type="button" aria-label="Закрыть снимок" autofocus>×</button>
   <img alt="">
 </dialog>
-<script src="app.js?v=166ebf8"></script>
+<script src="app.js?v=dc23cc94ec"></script>
 </html>
