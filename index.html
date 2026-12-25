@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskBot — установка для Mac</title>
+<link rel="icon" href="tik.webp"><link rel="stylesheet" href="style.css">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="term" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</defs></svg>
+<header><b><i><svg><use href="#check"/></svg></i>TaskBot</b><button id="help">Как установить <span>↗</span></button></header>
+<main>
+<section>
+<div class="badge"><span></span>Закрытая бета для macOS</div>
+<h1>TaskBot</h1>
+<p>Ставь задачи, запускай агентов Codex и&nbsp;следи за&nbsp;результатами в&nbsp;одном окне на&nbsp;своём Mac.</p>
+<div class="actions">
+<button id="agent" class="primary"><svg><use href="#term"/></svg>Установить через Codex</button>
+<button id="zip"><svg><use href="#download"/></svg>Скачать ZIP</button>
+</div>
+<small>Для установки нужен доступ к RaMoonMilk/TaskBot на GitHub.</small>
+</section>
+<div class="art" aria-hidden="true">
+<div class="orbit"></div><div class="orbit second"></div>
+<div class="shadow"></div><img src="tik.webp" alt="">
+<div class="tag top"><i><svg><use href="#term"/></svg></i>Агент запущен</div>
+<div class="tag bottom"><i><svg><use href="#check"/></svg></i>Задача готова</div>
+<em>✦</em><em>✦</em><em>✦</em>
+</div>
+</main>
+<footer><span>TaskBot для Mac</span><span>Telegram и iTerm2 подключаются по желанию</span></footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Закрыть">×</button>
+<h2 id="title">Установка на Mac</h2>
+<div id="message" role="status"></div>
+<p>Вставь скопированный запрос в локальный чат Codex через <kbd>⌘ V</kbd> и отправь. Агент проверит программы и предложит выбрать браузер или iTerm2.</p>
+<textarea readonly aria-label="Запрос для Codex"></textarea>
+<button class="primary" id="copy">Скопировать запрос</button>
+<hr><h3>Установить вручную</h3>
+<p>Для скачивания войди в GitHub под аккаунтом с доступом к RaMoonMilk/TaskBot. Без доступа GitHub покажет ошибку 404.</p>
+<p>Скачай <a href="https://github.com/RaMoonMilk/TaskBot/archive/refs/heads/main.zip" rel="noreferrer">архив ZIP</a>, распакуй его и открой <strong>Install.command</strong> двойным кликом. Понадобится Codex CLI или Homebrew. Панель откроется в браузере.</p>
+<p>Если macOS блокирует запуск, открой <strong>Start.html</strong> в папке TaskBot и выбери установку через Codex.</p>
+</dialog>
+<script src="app.js"></script>
+</html>
